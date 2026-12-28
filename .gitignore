@@ -1,10 +1,45 @@
-vercel.json
-
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+build/
+
+# Test coverage
 coverage/
 
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-.qudo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Runtime files
+*.pid
+*.seed
+*.pid.lock
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Vercel local configuration
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
