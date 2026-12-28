@@ -1,9 +1,10 @@
-.vercel
+vercel.json
 
 node_modules/
 dist/
 coverage/
 
+.env
 .env.*
 !.env.example
 .qudo
