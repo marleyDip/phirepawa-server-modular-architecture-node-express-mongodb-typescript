@@ -67,6 +67,7 @@ const parseCorsOrigins = (
       issues.push("CORS_ORIGINS: must be explicitly configured in production");
       return [];
     }
+
     return ["http://localhost:3000"];
   }
 
@@ -139,6 +140,7 @@ const parseBooleanWithDefault = (
     issues.push(`${name}: must be "true" or "false"`);
     return fallback;
   }
+
   return value === "true";
 };
 

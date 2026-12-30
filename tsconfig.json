@@ -25,6 +25,7 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "forceConsistentCasingInFileNames": true,
+    "declaration": true,
     // Output
     "sourceMap": true,
     "noEmitOnError": true,

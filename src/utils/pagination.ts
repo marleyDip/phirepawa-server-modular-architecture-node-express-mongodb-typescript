@@ -12,15 +12,22 @@ export interface PageQuery {
   limit: number;
 }
 
+/* export interface Pagination extends PageQuery {
+  total: number;
+  totalPages: number;
+} */
+
 export interface Pagination extends PageQuery {
   total: number;
   totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
 }
 
 export const skipFor = ({ page, limit }: PageQuery): number =>
   (page - 1) * limit;
 
-export const buildPagination = (
+/* export const buildPagination = (
   { page, limit }: PageQuery,
   total: number,
 ): Pagination => ({
@@ -28,7 +35,23 @@ export const buildPagination = (
   limit,
   total,
   totalPages: Math.ceil(total / limit),
-});
+}); */
+
+export const buildPagination = (
+  { page, limit }: PageQuery,
+  total: number,
+): Pagination => {
+  const totalPages = Math.ceil(total / limit);
+
+  return {
+    page,
+    limit,
+    total,
+    totalPages,
+    hasNextPage: page < totalPages,
+    hasPrevPage: page > 1 && totalPages > 0,
+  };
+};
 
 /** Case-insensitive literal match; user input is never treated as a pattern. */
 export const searchRegex = (value: string): RegExp =>
