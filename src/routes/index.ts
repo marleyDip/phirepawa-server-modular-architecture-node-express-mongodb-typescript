@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { CategoryRoutes } from "../modules/category/category.routes.js";
 import { HealthRoutes } from "../modules/health/health.route.js";
 
 interface ModuleRoute {
@@ -12,6 +13,10 @@ const moduleRoutes: ModuleRoute[] = [
   {
     path: "/health",
     route: HealthRoutes,
+  },
+  {
+    path: "/category",
+    route: CategoryRoutes,
   },
 ];
 
