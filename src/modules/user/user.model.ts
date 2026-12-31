@@ -1,7 +1,9 @@
 import mongoose, { Schema } from "mongoose";
-import { SELLER_STATUSES, USER_ROLES } from "../../constants/roles.js";
 
-const userSchema = new Schema(
+import { SELLER_STATUSES, USER_ROLES } from "../../constants/roles.js";
+import type { IUser } from "./user.interface.js";
+
+const userSchema = new Schema<IUser>(
   {
     name: {
       type: String,
@@ -14,7 +16,6 @@ const userSchema = new Schema(
     email: {
       type: String,
       required: [true, "Email is required"],
-      unique: true,
       lowercase: true,
       trim: true,
       maxlength: 254,
@@ -49,10 +50,10 @@ const userSchema = new Schema(
     sellerStatus: {
       type: String,
       enum: Object.values(SELLER_STATUSES),
-      required: function (this: { role: string }) {
+      required: function (this: IUser) {
         return this.role === USER_ROLES.SELLER;
       },
-      default: function (this: { role: string }) {
+      default: function (this: IUser) {
         return this.role === USER_ROLES.SELLER
           ? SELLER_STATUSES.PENDING
           : undefined;
@@ -93,7 +94,6 @@ const userSchema = new Schema(
   },
 );
 
-// Explicit indexes.
 userSchema.index({ email: 1 }, { unique: true, name: "unique_user_email" });
 
 userSchema.index(
@@ -101,7 +101,7 @@ userSchema.index(
   { name: "user_role_seller_status" },
 );
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.model<IUser>("User", userSchema);
 
 /* Final user schema mapping
 Requirement	Implementation
