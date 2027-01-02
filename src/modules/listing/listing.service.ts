@@ -16,7 +16,7 @@ import {
 } from "../../utils/pagination.js";
 
 import { Category } from "../category/category.model.js";
-// import { notify } from "../notification/notification.service.js";
+import { notify } from "../notification/notification.service.js";
 import { Order } from "../order/order.model.js";
 // import { ratingFor } from "../review/review.service.js";
 import { User } from "../user/user.model.js";
@@ -458,11 +458,11 @@ async function removeByAdmin(id: string) {
     throw new AppError(404, "Listing not found", ERROR_CODES.NOT_FOUND);
   }
 
-  /* await notify(
-    listing.sellerId,
+  await notify(
+    listing.sellerId.toString(),
     "Listing removed",
     `"${listing.title}" was removed by an admin.`,
-  ); */
+  );
 
   return listing;
 }
@@ -501,12 +501,12 @@ async function moderate(id: string, data: ModerateListingInput) {
     );
   }
 
-  /* await notify(
-    listing.sellerId,
+  await notify(
+    listing.sellerId.toString(),
     `Listing ${status}`,
     `"${listing.title}" was ${status}.${reason ? ` Reason: ${reason}` : ""}`,
     "/dashboard/seller/listings",
-  ); */
+  );
 
   return listing;
 }

@@ -13,7 +13,7 @@ import {
   type PageQuery,
 } from "../../utils/pagination.js";
 
-// import { notify } from "../notification/notification.service.js";
+import { notify } from "../notification/notification.service.js";
 import { User } from "../user/user.model.js";
 import type { ISellerApplication } from "./sellerApplication.interface.js";
 import { SellerApplication } from "./sellerApplication.model.js";
@@ -270,14 +270,14 @@ const review = async (
       throw new AppError(500, "Unable to complete seller application review");
     }
 
-    /* await notify(
-      result.userId,
+    await notify(
+      result.userId.toString(),
       `Seller application ${status}`,
       status === SELLER_STATUSES.APPROVED
         ? "Your seller application has been approved. You can now create listings."
         : "Your seller application has been rejected. You can submit a new application.",
       "/dashboard",
-    ); */
+    );
 
     return result.application;
   } finally {

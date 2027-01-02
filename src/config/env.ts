@@ -232,8 +232,8 @@ const SSLCOMMERZ = {
     true,
     issues,
   ),
-  STORE_ID: process.env.SSLCOMMERZ_STORE_ID?.trim() ?? "",
-  STORE_PASSWORD: process.env.SSLCOMMERZ_STORE_PASSWORD?.trim() ?? "",
+  STORE_ID: process.env.SSLCZ_STORE_ID?.trim() ?? "",
+  STORE_PASSWORD: process.env.SSLCZ_STORE_PASSWORD?.trim() ?? "",
   SUCCESS_URL: parseOptionalUrl(
     "SSLCOMMERZ_SUCCESS_URL",
     process.env.SSLCOMMERZ_SUCCESS_URL,

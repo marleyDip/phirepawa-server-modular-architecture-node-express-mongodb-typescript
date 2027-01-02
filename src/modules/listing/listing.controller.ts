@@ -6,11 +6,17 @@ import { AppError } from "../../utils/AppError.js";
 import { catchAsync } from "../../utils/catchAsync.js";
 import { sendResponse } from "../../utils/sendResponse.js";
 import { ListingService } from "./listing.service.js";
+import type {
+  CreateListingInput,
+  ListingQuery,
+  ModerateListingInput,
+  UpdateListingInput,
+} from "./listing.validation.js";
 
 // Public listing search
 const search: RequestHandler = catchAsync(async (req, res) => {
   const result = await ListingService.searchPublic(
-    req.validated!.query as Parameters<typeof ListingService.searchPublic>[0],
+    req.validated?.query as ListingQuery,
   );
 
   sendResponse(res, {
@@ -36,7 +42,7 @@ const featured: RequestHandler = catchAsync(async (_req, res) => {
 const mine: RequestHandler = catchAsync(async (req, res) => {
   const result = await ListingService.listForOwner(
     req.user!.id,
-    req.validated!.query as Parameters<typeof ListingService.listForOwner>[1],
+    req.validated?.query as ListingQuery,
   );
 
   sendResponse(res, {
@@ -50,7 +56,7 @@ const mine: RequestHandler = catchAsync(async (req, res) => {
 // Admin listing management
 const adminList: RequestHandler = catchAsync(async (req, res) => {
   const result = await ListingService.listForAdmin(
-    req.validated!.query as Parameters<typeof ListingService.listForAdmin>[0],
+    req.validated?.query as ListingQuery,
   );
 
   sendResponse(res, {
@@ -87,11 +93,11 @@ const create: RequestHandler = catchAsync(async (req, res) => {
 
   const listing = await ListingService.create(
     req.user!.id,
-    req.validated!.body as Parameters<typeof ListingService.create>[1],
+    req.validated?.body as CreateListingInput,
   );
 
   /* const listing = await ListingService.create(
-    req.validated!.body as Parameters<typeof ListingService.create>[0],
+    req.validated?.body as Parameters<typeof ListingService.create>[0],
   ); */
 
   sendResponse(res, {
@@ -114,7 +120,7 @@ const update: RequestHandler = catchAsync(async (req, res) => {
   const listing = await ListingService.update(
     req.params.id as string,
     req.user!.id,
-    req.validated!.body as Parameters<typeof ListingService.update>[2],
+    req.validated?.body as UpdateListingInput,
   );
 
   sendResponse(res, {
@@ -126,13 +132,13 @@ const update: RequestHandler = catchAsync(async (req, res) => {
 
 // Delete listing
 const remove: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.params;
+  const { id } = req.params as { id: string };
   const user = req.user!;
 
   if (user.role === USER_ROLES.ADMIN) {
-    await ListingService.removeByAdmin(id as string);
+    await ListingService.removeByAdmin(id);
   } else {
-    await ListingService.removeOwn(id as string, user.id);
+    await ListingService.removeOwn(id, user.id);
   }
 
   sendResponse(res, {
@@ -144,12 +150,12 @@ const remove: RequestHandler = catchAsync(async (req, res) => {
 
 // Approve or reject listing
 const moderate: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.params;
-  const { status } = req.validated!.body as {
-    status: Parameters<typeof ListingService.moderate>[1];
+  const { id } = req.params as { id: string };
+  const { status } = req.validated?.body as {
+    status: ModerateListingInput;
   };
 
-  const listing = await ListingService.moderate(id as string, status);
+  const listing = await ListingService.moderate(id, status);
 
   sendResponse(res, {
     statusCode: 200,
@@ -160,7 +166,7 @@ const moderate: RequestHandler = catchAsync(async (req, res) => {
 
 // Update featured status
 const feature: RequestHandler = catchAsync(async (req, res) => {
-  const { isFeatured } = req.validated!.body as {
+  const { isFeatured } = req.validated?.body as {
     isFeatured: Parameters<typeof ListingService.setFeatured>[1];
   };
 

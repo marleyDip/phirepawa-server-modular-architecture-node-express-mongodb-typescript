@@ -29,7 +29,7 @@ router.use(authenticate);
 const apply: RequestHandler = catchAsync(async (req, res) => {
   const application = await SellerApplicationService.apply(
     { id: req.user!.id },
-    applyBody.parse(req.validated!.body),
+    applyBody.parse(req.validated?.body),
   );
 
   sendResponse(res, {
@@ -69,7 +69,7 @@ router.get("/me", latestFor);
  */
 const list: RequestHandler = catchAsync(async (req, res) => {
   const result = await SellerApplicationService.list(
-    listQuery.parse(req.validated!.query),
+    listQuery.parse(req.validated?.query),
   );
 
   sendPaginated(res, "Seller applications retrieved successfully", result);
@@ -89,11 +89,11 @@ router.get(
  * Admin only.
  */
 const review: RequestHandler = catchAsync(async (req, res) => {
-  const { status, rejectionReason } = reviewBody.parse(req.validated!.body);
+  const { status, rejectionReason } = reviewBody.parse(req.validated?.body);
 
   const application = await SellerApplicationService.review(
     req.user!.id,
-    sellerApplicationParams.parse(req.validated!.params).id,
+    sellerApplicationParams.parse(req.validated?.params).id,
     status,
     rejectionReason,
   );

@@ -34,7 +34,7 @@ const getMe: RequestHandler = catchAsync(async (req, res) => {
 const updateMe: RequestHandler = catchAsync(async (req, res) => {
   const user = await UserService.updateMe(
     { id: req.user!.id },
-    req.validated!.body as ProfileBody,
+    req.validated?.body as ProfileBody,
   );
 
   sendResponse(res, {
@@ -63,7 +63,7 @@ const getWishlist: RequestHandler = catchAsync(async (req, res) => {
  * Add a listing to the authenticated user's wishlist.
  */
 const addToWishlist: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.validated!.params as UserParams;
+  const { id } = req.validated?.params as UserParams;
 
   await UserService.addToWishlist(req.user!.id, id);
 
@@ -79,7 +79,7 @@ const addToWishlist: RequestHandler = catchAsync(async (req, res) => {
  * Remove a listing from the authenticated user's wishlist.
  */
 const removeFromWishlist: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.validated!.params as UserParams;
+  const { id } = req.validated?.params as UserParams;
 
   await UserService.removeFromWishlist(req.user!.id, id);
 
@@ -95,7 +95,7 @@ const removeFromWishlist: RequestHandler = catchAsync(async (req, res) => {
  * Admin: List users with filtering and pagination.
  */
 const listUsers: RequestHandler = catchAsync(async (req, res) => {
-  const result = await UserService.listUsers(req.validated!.query as UserQuery);
+  const result = await UserService.listUsers(req.validated?.query as UserQuery);
 
   sendResponse(res, {
     statusCode: 200,
@@ -110,7 +110,7 @@ const listUsers: RequestHandler = catchAsync(async (req, res) => {
  * Admin: Retrieve detailed user information for inspection.
  */
 const getUser: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.validated!.params as UserParams;
+  const { id } = req.validated?.params as UserParams;
 
   const user = await UserService.getUserDetails(id);
 
@@ -126,8 +126,8 @@ const getUser: RequestHandler = catchAsync(async (req, res) => {
  * Admin: Ban or unban a user.
  */
 const setBan: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.validated!.params as UserParams;
-  const { isBanned } = req.validated!.body as BanBody;
+  const { id } = req.validated?.params as UserParams;
+  const { isBanned } = req.validated?.body as BanBody;
 
   const user = await UserService.setBan(req.user!.id, id, isBanned);
 
@@ -143,8 +143,8 @@ const setBan: RequestHandler = catchAsync(async (req, res) => {
  * Admin: Approve or reject a seller account.
  */
 const setSellerStatus: RequestHandler = catchAsync(async (req, res) => {
-  const { id } = req.validated!.params as UserParams;
-  const { sellerStatus } = req.validated!.body as SellerStatusBody;
+  const { id } = req.validated?.params as UserParams;
+  const { sellerStatus } = req.validated?.body as SellerStatusBody;
 
   const user = await UserService.setSellerStatus(
     req.user!.id,

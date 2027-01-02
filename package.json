@@ -48,6 +48,7 @@
     "helmet": "^9.0.0",
     "jose": "^6.3.1",
     "mongoose": "^9.13.7",
+    "sslcommerz-lts": "^1.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

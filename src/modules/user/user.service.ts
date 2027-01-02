@@ -5,8 +5,9 @@ import { SELLER_STATUSES, USER_ROLES } from "../../constants/roles.js";
 import { AppError } from "../../utils/AppError.js";
 import { buildPagination, skipFor } from "../../utils/pagination.js";
 
-import { Listing, PUBLIC_STATUSES } from "../listing/listing.model.js";
-// import { notify } from "../notification/notification.service.js";
+import { PUBLIC_STATUSES } from "../../constants/listing.js";
+import { Listing } from "../listing/listing.model.js";
+import { notify } from "../notification/notification.service.js";
 import { Order } from "../order/order.model.js";
 import { SellerApplication } from "../sellerApplication/sellerApplication.model.js";
 import { User } from "./user.model.js";
@@ -271,14 +272,14 @@ const setSellerStatus = async (
     }
 
     // Notify after the transaction has committed.
-    /* await notify(
+    await notify(
       result._id.toString(),
       `Seller account ${status}`,
       status === SELLER_STATUSES.APPROVED
         ? "Your seller application has been approved. You can now create listings."
         : "Your seller application has been rejected.",
       "/dashboard",
-    ); */
+    );
 
     return result;
   } finally {

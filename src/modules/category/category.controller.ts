@@ -3,16 +3,16 @@ import { catchAsync } from "../../utils/catchAsync.js";
 import { sendResponse } from "../../utils/sendResponse.js";
 import { CategoryService } from "./category.service.js";
 import type {
-  CreateCategoryInput,
-  SearchCategoryQuery,
-  UpdateCategoryInput,
+    CreateCategoryInput,
+    SearchCategoryQuery,
+    UpdateCategoryInput,
 } from "./category.validation.js";
 
 /**
  * GET /categories
  * List active categories.
  */
-const list: RequestHandler = catchAsync(async (req: Request, res) => {
+const list: RequestHandler = catchAsync(async (req: Request, res:Response) => {
   const query = req.validated?.query as SearchCategoryQuery;
 
   const result = await CategoryService.listCategories(query, false);
